@@ -9,6 +9,7 @@ import { getClusterByWorkloadScene } from "./Pages/Workloads";
 import { CustomTable, CustomTableVizFieldOptions, CustomTableVizOptions } from "./PanelVisualizations/CustomTable";
 import { ConfigurationState } from "./SceneObjects/types";
 import { prefixRoute } from "utils/utils.routing";
+import { ROUTES } from "../../constants";
 
 const customTable = new PanelPlugin<CustomTableVizOptions, CustomTableVizFieldOptions>(CustomTable);
 sceneUtils.registerRuntimePanelPlugin({ pluginId: 'azure-monitor-app-custom-table', plugin: customTable });
@@ -20,6 +21,7 @@ export function getSceneApp(_configState: Partial<ConfigurationState>, _setConfi
     const myAppPage = new SceneAppPage({
         title: 'Azure Cloud Native Monitoring',
         url: prefixRoute(""),
+        routePath: `${ROUTES.Home}/*`,
         tabs: [clustersTab, namespacesTab, workloadsTab, nodesTab],
         renderTitle: (title: string) => {
           return SceneTitle({ title });

@@ -23,7 +23,7 @@ export function getNamespacesScene(pluginReporter: Reporter): SceneAppPage {
     const bothDatasourcesMissing = azMonDatasources.length === 0 && promDatasources.length === 0;
     if (azMonDatasources.length === 0) {
       const textToShow = bothDatasourcesMissing ? "Azure Monitor or Prometheus" : "Azure Monitor";
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Namespaces, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
     }
 
     // get cluster data and initialize mappings
@@ -32,7 +32,7 @@ export function getNamespacesScene(pluginReporter: Reporter): SceneAppPage {
 
     // check if there is at least one prom datasource
     if (promDatasources.length === 0) {
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Namespaces, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
     }
     const variables = getSharedSceneVariables(false);
 
@@ -147,10 +147,11 @@ export function getNamespacesScene(pluginReporter: Reporter): SceneAppPage {
     const clusterOverviewTab = new SceneAppPage({
       title: "Namespaces",
       url: sceneUrl,
+      routePath: `${ROUTES.Namespaces}/*`,
       getScene: () => scene,
       drilldowns: [
         {
-          routePath: prefixRoute(`${ROUTES.Namespaces}/${ROUTES.AlertSummary}/:namespace`),
+          routePath: `${ROUTES.Namespaces}/${ROUTES.AlertSummary}/:namespace`,
           getPage: (routeMatch, parent) => getAlertSummaryDrilldownPage(routeMatch, parent, "namespaces", pluginReporter)
         },
       ]

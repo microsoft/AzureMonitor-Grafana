@@ -267,12 +267,13 @@ export function getComputeResourcesDrilldownPage(_: SceneRouteMatch<{}>, parent:
       // Set up a particular namespace drill-down URL
       url: prefixRoute(`${ROUTES.Workloads}/${ROUTES.ComputeResources}`),
       // Important: Set this up for breadcrumbs to be built
+      routePath: `${ROUTES.Workloads}/${ROUTES.ComputeResources}/*`,
       getParentPage: () => parent,
       title: `Compute Resources`,
       getScene: () => getComputeResourcesDrilldownScene(pluginReporter),
       drilldowns: [
         {
-            routePath: prefixRoute(`${ROUTES.Workloads}/${ROUTES.ComputeResources}/${ROUTES.PodsDrilldown}`),
+            routePath: ROUTES.PodsDrilldown,
             getPage: (routeMatch, parent) => getPodWithLogsDrillDownPage(routeMatch, parent, pluginReporter)
         }
       ]

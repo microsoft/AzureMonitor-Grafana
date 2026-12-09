@@ -21,7 +21,7 @@ export function getOverviewByNodeScene(pluginReporter: Reporter): SceneAppPage {
     const bothDatasourcesMissing = azMonDatasources.length === 0 && promDatasources.length === 0;
     if (azMonDatasources.length === 0) {
       const textToShow = bothDatasourcesMissing ? "Azure Monitor or Prometheus" : "Azure Monitor";
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Nodes, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
     }
 
     // get cluster data and initialize mappings
@@ -30,7 +30,7 @@ export function getOverviewByNodeScene(pluginReporter: Reporter): SceneAppPage {
 
     // check if there is at least one prom datasource
     if (promDatasources.length === 0) {
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Nodes, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
     }
 
     // build data scene
@@ -166,6 +166,7 @@ export function getOverviewByNodeScene(pluginReporter: Reporter): SceneAppPage {
     const nodesTab = new SceneAppPage({
         title: sceneTitle,
         url: sceneUrl,
+        routePath: ROUTES.Nodes,
         getScene: () => scene,
     });
 

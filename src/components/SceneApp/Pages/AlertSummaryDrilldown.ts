@@ -74,6 +74,7 @@ export function getAlertSummaryDrilldownPage(routeMatch: SceneRouteMatch<{ names
       // Set up a particular namespace drill-down URL
       url: prefixRoute(`${sourcePage}/${ROUTES.AlertSummary}/${encodeURIComponent(namespace)}`),
       // Important: Set this up for breadcrumbs to be built
+      routePath: `${sourcePage}/${ROUTES.AlertSummary}/:namespace`,
       getParentPage: () => parent,
       title: `Alert Summary for namespace ${namespace}`,
       getScene: () => getAlertSummaryDrilldownScene(namespace, pluginReporter).clone(),
