@@ -5,10 +5,11 @@ import { AZMON_DS_VARIABLE, AZURE_MONITORING_PLUGIN_ID, CLUSTER_VARIABLE, PROM_D
 import { azure_monitor_queries } from "../Queries/queries";
 import { getDataSourcesVariableForType, getResourceGraphVariable, getSubscriptionVariable } from "../Variables/variables";
 
-export function getGenericSceneAppPage(title: string, url: string, getScene: (routeMatch: SceneRouteMatch<{}>) => EmbeddedScene) {
+export function getGenericSceneAppPage(title: string, url: string, routePath: string, getScene: (routeMatch: SceneRouteMatch<{}>) => EmbeddedScene) {
     return new SceneAppPage({
         title: title,
         url: url,
+        routePath: routePath,
         getScene: getScene,
     });
 }

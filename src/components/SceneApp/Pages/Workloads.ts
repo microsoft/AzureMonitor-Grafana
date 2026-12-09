@@ -32,7 +32,7 @@ export function getClusterByWorkloadScene(pluginReporter: Reporter) {
   const bothDatasourcesMissing = azMonDatasources.length === 0 && promDatasources.length === 0;
     if (azMonDatasources.length === 0) {
       const textToShow = bothDatasourcesMissing ? "Azure Monitor or Prometheus" : "Azure Monitor";
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Workloads, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
     }
 
   // get cluster data and initialize mappings
@@ -41,7 +41,7 @@ export function getClusterByWorkloadScene(pluginReporter: Reporter) {
 
   // check if there is at least one prom datasource
   if (promDatasources.length === 0) {
-    return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene('Prometheus', reporter, pluginReporter));
+    return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Workloads, () => getMissingDatasourceScene('Prometheus', reporter, pluginReporter));
   }
 
   // build data scene
@@ -175,15 +175,16 @@ export function getClusterByWorkloadScene(pluginReporter: Reporter) {
     title: 'Workloads',
     getScene: () => scene,
     url: sceneUrl,
+    routePath: `${ROUTES.Workloads}/*`,
   });
 
   sceneAppPage.setState({ drilldowns: [
     {
-      routePath: prefixRoute(`${ROUTES.Workloads}/${ROUTES.AlertSummary}/:namespace`),
+      routePath: `${ROUTES.Workloads}/${ROUTES.AlertSummary}/:namespace`,
       getPage: (routeMatch, parent) => getAlertSummaryDrilldownPage(routeMatch, parent, "workloads", pluginReporter),
     },
     {
-      routePath: prefixRoute(`${ROUTES.Workloads}/${ROUTES.ComputeResources}`),
+      routePath: `${ROUTES.Workloads}/${ROUTES.ComputeResources}/*`,
       getPage: (routeMatch, parent) => getComputeResourcesDrilldownPage(routeMatch, parent, pluginReporter),
     },
   ]});

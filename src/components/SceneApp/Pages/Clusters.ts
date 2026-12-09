@@ -23,12 +23,12 @@ export function getclustersScene(pluginReporter: Reporter): SceneAppPage {
     const bothDatasourcesMissing = azMonDatasources.length === 0 && promDatasources.length === 0;
     if (azMonDatasources.length === 0) {
       const textToShow = bothDatasourcesMissing ? "Azure Monitor or Prometheus" : "Azure Monitor";
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Clusters, () => getMissingDatasourceScene(textToShow, reporter, pluginReporter));
     }
 
     // check if there is at least one prom datasource
     if (promDatasources.length === 0) {
-      return getGenericSceneAppPage(sceneTitle, sceneUrl, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
+      return getGenericSceneAppPage(sceneTitle, sceneUrl, ROUTES.Clusters, () => getMissingDatasourceScene("Prometheus", reporter, pluginReporter));
     }
     let clusterMappings: Record<string, ClusterMapping> = {};
     const clusterData = GetClustersQuery(azure_monitor_queries["clustersQuery"]);
@@ -117,6 +117,7 @@ export function getclustersScene(pluginReporter: Reporter): SceneAppPage {
     const clustersTab = new SceneAppPage({
         title: sceneTitle,
         url: sceneUrl,
+        routePath: ROUTES.Clusters,
         getScene: () => scene,
     });
     return clustersTab;
